@@ -1,50 +1,75 @@
-# Energy Consumption Analysis
+# Building Energy Consumption Analysis
 
-A Python project for analyzing energy consumption data across multiple utility types including electricity, gas, water, solar, steam, and other resources.
+Help building managers save energy and cut costs by understanding electricity usage patterns, identifying unusual consumption, and predicting future needs.
 
-## Overview
+## What This Project Does
 
-This project provides tools and notebooks to analyze building energy consumption data to discover hidden patterns, investigate relationships between energy usage and other factors, and predict future energy consumption using data mining and machine learning techniques.
+This project analyzes electricity usage across 1,636 buildings (parking, lodging, offices, education, retail, and health facilities) from January 2016 to December 2017. It answers four key questions:
 
-## Data Sources
+1. **Which buildings use energy in a similar way?** (using K-means clustering)
+2. **What affects energy use?** (weather, time, building size, building type)
+3. **When is energy use unusual?** (anomaly detection for building managers)
+4. **How much energy will a building use in the future?** (Random Forest predictions)
 
-The project includes consumption data for:
-- **Electricity** - Building electrical usage
-- **Gas** - Natural gas consumption
-- **Water** - General water usage
-- **Solar** - Solar energy generation
-- **Steam** - Steam heating systems
-- **Chilled Water** - Cooling systems
-- **Hot Water** - Hot water systems
-- **Irrigation** - Landscape irrigation water
-- **Weather** - Environmental conditions data
+## Who Uses This
 
-## Setup
+- **Building managers:** Get a list of unusual energy use to investigate
+- **Energy planners:** See predictions of future consumption
+- **Organizations:** Understand building groups and get recommendations
 
-1. Ensure you have Python 3.13+ installed
-2. Install dependencies:
+## Project Structure
+
+```
+energy_consumption/
+├── data/
+│   ├── raw/              # Original CSV files (don't modify these)
+│   │   ├── metadata.csv           # 1,636 buildings with details
+│   │   ├── weather.csv            # 331,166 hourly weather readings
+│   │   ├── electricity.csv        # 17,544 hourly readings (original)
+│   │   └── electricity_cleaned.csv # Same, with outliers removed
+│   └── warehouse/        # DuckDB database (created by notebook)
+└── notebooks/
+    └── energy_consumption.ipynb  # Main analysis (run this)
+```
+
+## Quick Start
+
+1. **Install dependencies:**
    ```bash
    uv sync
    ```
 
-## Usage
+2. **Launch Jupyter Lab:**
+   ```bash
+   uv run jupyter lab
+   ```
 
-### Running Jupyter Lab
+3. **Open the notebook:** `notebooks/energy_consumption.ipynb`
 
-```bash
-uv run jupyter lab
-```
+4. **Run all cells** to build the data warehouse, cluster buildings, find anomalies, and predict future energy use
 
-Then open `notebooks/energy_consumption.ipynb` to begin analysis.
+## What You'll Need
 
-### Running as a Script
+- Python 3.13+
+- The notebook automatically installs: `pandas`, `numpy`, `matplotlib`, `seaborn`, `duckdb`, `scikit-learn`
 
-```bash
-uv run energy-consumption
-```
+## Key Concepts
 
-## Requirements
+- **Study period:** January 2016 - December 2017
+- **Train/test split:** Train on Jan 2016 - June 2017, test on July - Dec 2017
+- **Fair comparison:** Energy use is divided by building floor area (sqm)
+- **Data warehouse:** Uses DuckDB for fast SQL queries on large datasets
+- **No future leakage:** Models only use information available at prediction time
 
-- Python >= 3.13
-- JupyterLab >= 4.7.0
+## Analysis Steps (in the notebook)
+
+1. Load raw data into DuckDB warehouse
+2. Explore the data (1,636 buildings, hourly readings, weather)
+3. Build dimensional data warehouse tables
+4. Group similar buildings with K-means clustering
+5. Analyze what affects energy use
+6. Find unusual energy consumption patterns
+7. Predict future energy use with Random Forest
+8. Evaluate results and make recommendations
+
 
