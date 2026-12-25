@@ -1,21 +1,18 @@
 # Building Energy Consumption Analysis
 
-Help building managers save energy and cut costs by understanding electricity usage patterns, identifying unusual consumption, and predicting future needs.
+Help building managers save energy and cut costs by understanding electricity usage patterns and predicting future needs.
 
 ## What This Project Does
 
-This project analyzes electricity usage across 1,636 buildings (parking, lodging, offices, education, retail, and health facilities) from January 2016 to December 2017. It answers four key questions:
+This project analyzes electricity usage across different buildings from January 2016 to December 2017. It answers 2 key questions:
 
-1. **Which buildings use energy in a similar way?** (using K-means clustering)
-2. **What affects energy use?** (weather, time, building size, building type)
-3. **When is energy use unusual?** (anomaly detection for building managers)
-4. **How much energy will a building use in the future?** (Random Forest predictions)
+1. **What affects energy use?** (weather, time, building size, building type)
+2. **How much energy will a building use in the future?** (Random Forest predictions)
 
 ## Who Uses This
 
-- **Building managers:** Get a list of unusual energy use to investigate
-- **Energy planners:** See predictions of future consumption
-- **Organizations:** Understand building groups and get recommendations
+- **Building managers:** main factors behind energy use and recommendations.
+- **Energy planners:** predictions of electricity use 24 hours ahead.
 
 ## Project Structure
 
